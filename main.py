@@ -24,6 +24,12 @@ def check(line: str) -> None:
     assert 1 <= len(line) <= MAX_CHARS, f"line is {len(line)} chars"
     assert "\n" not in line, "line must be a single line"
     assert line == line.strip(), "no leading/trailing whitespace"
+    assert line.isascii(), "line must be plain ASCII"
+    assert "  " not in line, "no double spaces"
+    assert "\t" not in line, "no tab characters"
+    word_count = len(line.split())
+    assert 10 <= word_count <= 40, f"word count {word_count} outside 10-40"
+    assert line.endswith("."), "line must end with a full stop"
     assert not (line.startswith('"') and line.endswith('"')), "no wrapping quotes"
     # First-person machine voice with a concrete grudge and a back-half turn.
     for needle in ("I kept", "grey sock", "Sunday", "overtime"):
